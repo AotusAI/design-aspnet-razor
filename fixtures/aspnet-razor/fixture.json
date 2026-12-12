@@ -14,5 +14,19 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "Acme.csproj": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup><TargetFramework>net9.0</TargetFramework></PropertyGroup>\n</Project>\n",
+    "Pages/Index.cshtml": "@page\n@model IndexModel\n<h1 class=\"display-4\">Razor welcome</h1>\n",
+    "Pages/Shared/_Card.cshtml": "<div class=\"card\">Card</div>\n",
+    "Pages/Shared/_Layout.cshtml": "<body>\n  <nav class=\"navbar\">Razor navigation</nav>\n  @RenderBody()\n</body>\n",
+    "Program.cs": "var builder = WebApplication.CreateBuilder(args);\n",
+    "wwwroot/css/site.css": "body { margin: 0; }\n"
+  },
+  "production": {
+    "publish/wwwroot/css/site.css": "body{margin:0}\n"
+  },
+  "rendered": {
+    "index.html": "<body data-aotus-src=\"Pages/Shared/_Layout.cshtml:1:1\"><nav id=\"nav\" class=\"navbar\">Razor navigation</nav><h1 id=\"title\" data-aotus-src=\"Pages/Index.cshtml:1:1\" class=\"display-4\">Razor welcome</h1></body>\n"
+  }
 }
