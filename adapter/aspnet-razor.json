@@ -1,0 +1,126 @@
+{
+  "id": "aspnet-razor",
+  "name": "ASP.NET Core (Razor Pages and MVC)",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "ASP.NET Core Razor Pages and MVC views.",
+  "detect": {
+    "files": [
+      "Pages/**/*.cshtml",
+      "Views/**/*.cshtml",
+      "Program.cs",
+      "**/*.csproj"
+    ],
+    "dotnet": [
+      "Microsoft.NET.Sdk.Web"
+    ],
+    "excludeFiles": [
+      "**/*.razor",
+      "umbraco/**",
+      "App_Plugins/**"
+    ],
+    "requireFiles": [
+      "**/*.cshtml"
+    ],
+    "weights": {
+      "file": 0.2,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "dotnet watch run",
+    "url": "http://localhost:5000",
+    "timeoutSec": 180,
+    "env": {
+      "ASPNETCORE_ENVIRONMENT": "Development",
+      "ASPNETCORE_URLS": "http://localhost:5000"
+    }
+  },
+  "mapping": [
+    {
+      "kind": "build-plugin",
+      "plugin": "aotus-source-razor",
+      "attribute": "data-aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "Pages/Shared/**/*.cshtml",
+      "Views/Shared/**/*.cshtml",
+      "ViewComponents/**/*.cs"
+    ],
+    "exclude": [
+      "**/_ViewImports.cshtml",
+      "**/_ViewStart.cshtml"
+    ],
+    "kind": "razor-partial"
+  },
+  "styling": [
+    {
+      "glob": "*.cshtml",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.cshtml.css",
+      "kind": "css"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "wwwroot/css/site.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "razor-aotus-source",
+      "description": "ASP.NET Core Razor tag helper that adds data-aotus-src=\"view:line:1\" to the root element of each project view.",
+      "files": [
+        "AotusSourceTagHelper.cs"
+      ],
+      "install": "razor-tag-helper",
+      "devGuard": "IWebHostEnvironment.IsDevelopment()"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "dotnet publish -c Release -o publish"
+    ],
+    "outputGlobs": [
+      "publish/wwwroot/**/*.{html,js,css}",
+      "publish/**/*.deps.json"
+    ],
+    "forbidden": [
+      "AotusSourceTagHelper"
+    ]
+  },
+  "promote": {
+    "routeFile": "Pages/{name}.cshtml",
+    "indexFile": "Pages/Index.cshtml",
+    "componentFile": "Pages/Shared/_{name}.cshtml",
+    "assetDir": "wwwroot/assets/",
+    "assetUrl": "~/assets/",
+    "fontDir": "wwwroot/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "wwwroot/css/fonts.css",
+    "motion": "css",
+    "rules": "Write a Razor Page with @page at the top and a matching PageModel when it needs data. Partials are used with <partial name=\"_Name\" />. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "bin/**",
+      "message": "Build output is generated."
+    },
+    {
+      "glob": "obj/**",
+      "message": "Build output is generated."
+    }
+  ],
+  "editRulesFile": "skills/aspnet-razor-design/SKILL.md"
+}

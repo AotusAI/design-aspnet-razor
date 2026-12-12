@@ -1,0 +1,18 @@
+{
+  "adapter": "aspnet-razor",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "nav",
+          "expect": "Pages/Shared/_Layout.cshtml"
+        },
+        {
+          "id": "title",
+          "expect": "Pages/Index.cshtml"
+        }
+      ]
+    }
+  ]
+}
